@@ -2,9 +2,16 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 import { lerp, ss } from "./scene";
 import { useCityAnimation } from "./useAnimation";
-import { EMAIL, SITE_LINKS, SITE_PROJECTS } from "../lib/links";
+import { EMAIL, SITE_LINKS, projectsByKind } from "../lib/links";
 import "../city.css";
 
+// One camera stop per scroll section. Adding a stop means: an entry here, a
+// matching entry in `sections`, body.city-landing min-height of stops × 100vh,
+// and a panel gated on the new index. LAST, the snap points and the progress
+// mapping all derive from `sections`, so nothing else needs touching.
+// A prototype split Products onto its own stop, which used this second street
+// angle between products and now — kept for whoever wants a spare angle:
+//   { pos: [14, 4, -18], look: [-10, 5, -38] },
 const camPath = [
   { pos: [0, 18, 55], look: [0, 8, 0] },     // hero
   { pos: [-12, 4, 20], look: [2, 5, 0] },      // about
@@ -13,6 +20,10 @@ const camPath = [
   { pos: [0, 12, -60], look: [0, 8, 0] },      // end
 ];
 const sections = ["Hi", "About", "Projects", "Now", "—"];
+
+const PRODUCTS = projectsByKind("product");
+const CONTRACT = projectsByKind("contract");
+const OPEN_SOURCE = projectsByKind("open-source");
 
 // Format time-of-day (0..1) as a clock string like "14:30"
 function formatTime(t: number): string {
@@ -215,18 +226,49 @@ export function CityLanding() {
       {/* Projects */}
       <div className={`city-panel right${sec === 2 ? " visible" : ""}`}>
         <div className="city-panel-tag">// Projects</div>
-        <h2>Recent projects</h2>
-        <p className="city-panel-lead">A few of the things I've built. Most live on GitHub.</p>
-        <ul className="city-projects">
-          {SITE_PROJECTS.map((p) => (
-            <li key={p.href}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer">
-                <span className="title">{p.name}</span>
-                <span className="desc">{p.description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <h2>Things I've built</h2>
+
+        <div className="city-proj-group">
+          <div className="city-proj-label">Products</div>
+          <ul className="city-proj-list featured">
+            {PRODUCTS.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer">
+                  <span className="city-proj-name">{p.name}</span>
+                  <span className="city-proj-desc">{p.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="city-proj-group">
+          <div className="city-proj-label">Contract work · Hack Club</div>
+          <ul className="city-proj-list compact">
+            {CONTRACT.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer">
+                  <span className="city-proj-name">{p.name}</span>
+                  <span className="city-proj-inline"> — {p.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="city-proj-group">
+          <div className="city-proj-label">Open source</div>
+          <ul className="city-proj-list compact">
+            {OPEN_SOURCE.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer">
+                  <span className="city-proj-name">{p.name}</span>
+                  <span className="city-proj-inline"> — {p.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {/* Now */}

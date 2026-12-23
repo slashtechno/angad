@@ -253,7 +253,7 @@ body.city-landing .city-content {
 .city-panel.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .city-panel.left { left: 80px; top: calc(50% + 90px); transform: translateY(-50%) translateX(-20px); max-width: 340px; }
 .city-panel.left.visible { transform: translateY(-50%) translateX(0); }
-.city-panel.right { right: 80px; top: calc(50% + 40px); transform: translateY(-50%) translateX(20px); max-width: 340px; }
+.city-panel.right { right: 80px; top: calc(50% + 40px); transform: translateY(-50%) translateX(20px); max-width: 396px; }
 .city-panel.right.visible { transform: translateY(-50%) translateX(0); }
 .city-panel.center { left: 50%; top: calc(50% + 40px); transform: translate(-50%, -50%) translateY(20px); text-align: center; max-width: 500px; }
 .city-panel.center.visible { transform: translate(-50%, -50%) translateY(0); }
@@ -268,16 +268,30 @@ body.city-landing .city-content {
 
 .city-accent { color: #ff6b3d; }
 
-/* ── Projects list ──────────────────────────── */
-.city-projects { list-style: none; margin: 0; padding: 0; }
-.city-projects li { padding: 10px 0; border-bottom: 1px solid rgba(232, 233, 236, 0.12); font-size: 11px; transition: padding-left 0.2s, color 0.2s; }
-.city-projects li:last-child { border-bottom: none; }
-.city-projects li:hover { padding-left: 6px; color: #ff8c5a; }
-.city-projects a { color: inherit; text-decoration: none; display: block; border-bottom: none; }
-.city-projects a:hover { border-bottom: none; }
-.city-projects .title { font-family: 'VT323', monospace; font-size: 16px; color: #ff8c5a; display: block; margin-bottom: 2px; }
-.city-projects .desc { font-size: 10px; opacity: 0.7; line-height: 1.4; }
-.city-panel-lead { font-size: 10px; opacity: 0.7; margin-bottom: 12px; }
+/* ── Projects pane ──────────────────────────── */
+.city-proj-group + .city-proj-group { margin-top: 12px; }
+.city-proj-label {
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 5px;
+}
+.city-proj-list { list-style: none; margin: 0; padding: 0; }
+.city-proj-list li { transition: padding-left 0.2s; }
+.city-proj-list li:hover { padding-left: 5px; }
+.city-proj-list a { display: block; color: inherit; text-decoration: none; border-bottom: none; }
+.city-proj-list a:hover { border-bottom: none; }
+.city-proj-name { font-family: 'VT323', monospace; font-size: 17px; line-height: 1.2; color: #ff8c5a; }
+.city-proj-desc { display: block; font-size: 10px; line-height: 1.45; opacity: 0.68; }
+/* Products: name on its own line, description underneath */
+.city-proj-list.featured li { padding: 6px 0; border-bottom: 1px solid rgba(232, 233, 236, 0.1); }
+.city-proj-list.featured li:last-child { border-bottom: none; }
+/* Contract + open source: one wrapping line each, name then description */
+.city-proj-list.compact li { padding: 2px 0; }
+.city-proj-list.compact .city-proj-name { font-size: 15px; }
+.city-proj-inline { font-size: 10px; line-height: 1.4; opacity: 0.6; }
+.city-proj-list.compact li:hover { color: #e8e9ec; }
 
 /* ── Content area (layout) ──────────────────── */
 .city-content {
@@ -414,4 +428,7 @@ body.city-landing .city-content {
   .city-panel.left.visible, .city-panel.right.visible, .city-panel.center.visible { transform: none; }
   .city-panel h2 { font-size: 24px; }
   .city-panel h3 { font-size: 18px; }
+  /* Panels are anchored at bottom:80px on mobile — keep the section label
+     below them instead of letting tall content sit under its text. */
+  .city-section-info { bottom: 28px; }
 }
