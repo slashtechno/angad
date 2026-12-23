@@ -1,17 +1,18 @@
 import { Link, useLocation } from "react-router";
 import type { ReactNode } from "react";
 import { SITE_LINKS } from "../lib/links";
+import type { CityQuality } from "./useAnimation";
 
 interface CityChromeProps {
-  /** Current quality tier from useCityAnimation. >0 means effects were reduced. */
-  tier?: 0 | 1 | 2 | 3;
+  /** Current quality profile from useCityAnimation. "reduced" shows a hint. */
+  quality?: CityQuality;
   /** Optional overlay rendered after the chrome (e.g. landing-page scroll/dots/panels) */
   overlay?: ReactNode;
   /** The content area; musings pages pass {children}, landing passes its sections */
   children: ReactNode;
 }
 
-export function CityChrome({ tier = 0, overlay, children }: CityChromeProps) {
+export function CityChrome({ quality = "full", overlay, children }: CityChromeProps) {
   const location = useLocation();
   const isHome = location.pathname === "/";
 
@@ -38,8 +39,8 @@ export function CityChrome({ tier = 0, overlay, children }: CityChromeProps) {
         ))}
       </nav>
 
-      {/* Quality warning (only when tier > 0) */}
-      {tier > 0 && <QualityBadge tier={tier} />}
+      {/* Quality hint (only when the scene dropped to the reduced profile) */}
+      {quality === "reduced" && <QualityBadge />}
 
       {overlay}
 
@@ -48,13 +49,8 @@ export function CityChrome({ tier = 0, overlay, children }: CityChromeProps) {
   );
 }
 
-function QualityBadge({ tier }: { tier: number }) {
-  // Map tier to a list of disabled effects for the tooltip
-  const disabled: string[] = [];
-  if (tier >= 1) disabled.push("shadows");
-  if (tier >= 2) disabled.push("antialiasing", "high pixel ratio");
-  if (tier >= 3) disabled.push("shadow detail");
-  const tip = `Performance reduced: ${disabled.join(", ")} disabled to keep the city smooth.`;
+function QualityBadge() {
+  const tip = "Reduced quality: shadows and high pixel ratio are off to keep the city smooth.";
 
   return (
     <div className="city-quality-warn" tabIndex={0} role="status" aria-label={tip}>

@@ -11,7 +11,7 @@ export default function CityTheme({ children }: { children: ReactNode }) {
   useMouseParallax(mouseRef);
   useTouchParallax(mouseRef);
 
-  const { tier } = useCityAnimation({
+  const { quality } = useCityAnimation({
     canvasRef: canvasRef,
     city: {
       fog: 0.015,
@@ -31,7 +31,7 @@ export default function CityTheme({ children }: { children: ReactNode }) {
   return (
     <>
       <canvas ref={canvasRef} className="city-canvas" />
-      <CityChrome tier={tier}>{children}</CityChrome>
+      <CityChrome quality={quality}>{children}</CityChrome>
     </>
   );
 }
